@@ -1,18 +1,5 @@
 /* Keep media inside a comfortable viewport budget, including its caption. */
-.along-case,
-.along-page-header {
-  --along-content-width: 60rem;
-  --along-gutter: clamp(1.5rem, 4vw, 2rem);
-  --along-column-gap: clamp(2rem, 5vw, 4rem);
-  --along-media-height: min(36rem, calc(100svh - 12rem));
-}
-/* One outer reference line for every section; component padding stays inside it. */
-.along-case .container,
-.along-page-header .container {
-  width: 100%;
-  max-width: calc(var(--along-content-width) + 2 * var(--along-gutter));
-  padding-inline: var(--along-gutter);
-}
+.along-case { --along-media-height: min(36rem, calc(100svh - 12rem)); }
 .along-hero {
   display: grid;
   grid-template-columns: minmax(0, 400px) minmax(0, 420px);
@@ -69,117 +56,89 @@
   .along-hero .work-front-screen:first-child { transform: translateY(10px) rotate(-3deg); }
   .along-hero .work-front-screen:last-child { transform: translateY(-10px) rotate(3deg); }
 }
-/* Shared content grid: headings, copy, media and captions start on the same rails. */
-.along-case .site-work-detail-page,
-.along-case .site-work-detail-page-template {
-  padding: clamp(2.5rem, 5vw, 4rem) 0;
-}
-.along-case .site-work-detail-page-header,
-.along-case .site-work-detail-page-template-header {
-  max-width: none;
-  padding: 0;
-  margin: 0;
-}
-.along-case .site-work-detail-page-header h3,
-.along-case .site-work-detail-page-template-header h3,
-.along-case .site-work-detail-page-header p {
-  text-align: left;
-}
-.along-case .site-work-detail-page-header h3 { margin-top: 0; }
-.along-case .site-work-detail-page-header h3::after,
-.along-case .site-work-detail-page-template-header h3::after { margin-inline: 0; }
-.along-case .site-work-detail-page-template-header + .site-work-detail-page-template-header { margin-top: 2rem; }
-.along-case .site-work-detail-page-template-header h4 { margin-top: 2rem; }
-
-.along-progress-screens .site-work-detail-page-template-chart-with-content,
-.along-moment,
-.along-sleep,
-.along-progress-screens.site-work-detail-page-template-two-chart,
-.along-case .site-work-detail-page-template-two-text {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--along-column-gap);
-  max-width: none;
-  padding: 0;
-  margin: 2rem 0;
-}
-.along-progress-screens .site-work-detail-page-template-chart-with-content-img,
-.along-progress-screens .site-work-detail-page-template-two-chart-img {
-  min-width: 0;
-  width: 100%;
-  padding: 0;
-}
 .along-screens img {
   display: block;
-  width: min(20rem, calc(var(--along-media-height) * .46));
+  width: auto;
   height: auto;
   max-width: 100%;
   max-height: var(--along-media-height);
-  margin: 0;
+  margin-inline: auto;
   object-fit: contain;
 }
+.along-case .site-work-detail-page-template { padding-block: clamp(2rem, 5vw, 4rem); }
+.along-case .site-work-detail-page-template-header { max-width: 60rem; margin-inline: auto; }
+.along-progress-screens .site-work-detail-page-template-chart-with-content,
+.along-moment,
+.along-sleep {
+  max-width: 62.5rem;
+  margin-inline: auto;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.along-progress-screens .site-work-detail-page-template-chart-with-content-img { flex: 0 1 20rem; }
+.along-progress-screens.site-work-detail-page-template-two-chart {
+  max-width: 48rem;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 4rem);
+  margin: 1.5rem auto;
+  padding: 0;
+}
+.along-progress-screens .site-work-detail-page-template-two-chart-img { flex: 1; min-width: 0; padding: 0; }
 .along-progress-screens .site-work-detail-page-template-two-chart-img p {
-  width: min(20rem, calc(var(--along-media-height) * .46));
-  max-width: 100%;
-  margin: 1rem 0 0;
-  text-align: left;
+  width: 100%;
+  max-width: 20rem;
+  margin: 1rem auto 0;
+  text-align: center;
 }
 #goal-data-sources,
-#changing-the-plan,
-#architecture,
-#everyday-moments,
-#adaptive-bedtime { scroll-margin-top: 48px; }
+#changing-the-plan { scroll-margin-top: 48px; }
 .along-screens a,
 .along-architecture a { color: inherit; text-decoration: underline; }
-.along-architecture { width: 100%; margin: 2rem 0; padding: 0; }
+#architecture { scroll-margin-top: 48px; }
+.along-architecture { max-width: 900px; margin: 1.5rem auto 2rem; padding: 0; }
 .along-architecture-frame { display: block; }
-.along-architecture-frame img { display: block; width: 100%; height: auto; }
+.along-architecture-frame img { width: 100%; height: auto; max-height: clamp(240px, calc(100svh - 300px), 420px); object-fit: contain; }
 .along-architecture-frame:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
-.along-architecture figcaption { padding: 0; margin-top: 1rem; }
+.along-architecture figcaption { padding: 10px 0 0; }
 .along-architecture figcaption p { margin: 0; font-size: 14px; line-height: 1.5; }
 .along-architecture figcaption a { white-space: nowrap; }
-/* Figure width follows the image, so its caption shares the exact left edge. */
-.along-capture { min-width: 0; max-width: 100%; margin: 0; }
+/* Real-use captures retain their source proportions and a full-resolution link. */
+.along-moment,
+.along-sleep { align-items: center; justify-content: center; }
+.along-capture { flex: 1; min-width: 0; margin: 0; }
 .along-capture > a { display: block; cursor: zoom-in; }
 .along-capture img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
-  margin: 0;
+  max-width: 100%;
+  max-height: var(--along-media-height);
+  margin-inline: auto;
+  object-fit: contain;
   border: 1px solid #e6e2e9;
   border-radius: 10px;
 }
-.along-moment > .along-capture { width: min(25rem, calc(var(--along-media-height) * .75)); }
-.along-sleep > .along-capture { width: min(19rem, calc(var(--along-media-height) * .46)); }
+.along-moment > .along-capture { flex: 0 1 25rem; max-width: 25rem; }
+.along-sleep > .along-capture { flex: 0 1 19rem; max-width: 19rem; margin-inline: auto; }
 .along-capture figcaption { margin-top: 1rem; }
 .along-capture figcaption p { font: 1rem/1.5 'Myriad Pro', Arial, sans-serif; color: #59525f; margin: 0; }
 .along-capture a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .along-capture a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
-.along-notification { width: 100%; max-width: 28rem; margin-top: 2rem; }
-@media (min-width: 768px) {
-  .along-hero {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--along-column-gap);
-    padding-inline: max(var(--along-gutter), calc((100% - var(--along-content-width)) / 2));
-  }
-}
-.along-hero .site-work-detail-front-info-title h2,
-.along-hero .site-work-detail-front-info-content p { text-align: left; }
-.along-hero .site-work-detail-front-info-btn { justify-content: flex-start; }
+.along-notification { max-width: 28rem; margin-top: 2rem; }
+#everyday-moments,
+#adaptive-bedtime { scroll-margin-top: 48px; }
 @media (max-width: 767px) {
-  .along-hero { padding-inline: var(--along-gutter); }
-  .along-hero .site-work-detail-front-info { max-width: none; margin: 0; }
   .along-moment,
   .along-sleep,
-  .along-progress-screens .site-work-detail-page-template-chart-with-content,
-  .along-progress-screens.site-work-detail-page-template-two-chart,
-  .along-case .site-work-detail-page-template-two-text {
-    grid-template-columns: minmax(0, 1fr);
+  .along-progress-screens .site-work-detail-page-template-chart-with-content {
+    flex-direction: column;
     gap: 2rem;
+    padding-block: 1.5rem;
   }
-  .along-progress-screens .site-work-detail-page-template-chart-with-content--reversed > .site-work-detail-page-template-chart-with-content-text { grid-row: 1; }
-  .along-case .site-work-detail-page-template-two-text-col { min-width: 0; }
+  .along-progress-screens .site-work-detail-page-template-chart-with-content--reversed { flex-direction: column-reverse; }
+  .along-moment > .along-capture,
+  .along-sleep > .along-capture { flex: none; width: 100%; max-width: 20rem; }
+  .along-progress-screens .site-work-detail-page-template-chart-with-content-img { flex: none; width: 100%; }
+  .along-progress-screens.site-work-detail-page-template-two-chart { flex-direction: column; gap: 2.5rem; }
   .along-capture figcaption p { font-size: .875rem; }
   .along-notification { margin-top: 1.5rem; }
 }
