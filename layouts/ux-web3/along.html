@@ -1,6 +1,8 @@
 {{ define "main" }}
 {{ partial "accent-color-style.html" . }}
-{{ partial "work/page-header.html" . }}
+<div class="along-page-header">
+  {{ partial "work/page-header.html" . }}
+</div>
 {{ $style := resources.Get "css/along.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 
