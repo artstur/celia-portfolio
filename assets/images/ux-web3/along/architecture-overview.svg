@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="584" viewBox="0 0 1440 584" role="img" aria-labelledby="title desc">
   <title id="title">Along technical architecture overview</title>
-  <desc id="desc">iPhone exchanges chat, selected health summaries and task updates with a paired Mac Host. Along Agent runs in DeepSeek Harness. Source and Engine persist and dispatch work; chat passes through a Router, while health and due-work events can dispatch a Worker directly. The Worker reads context and governed memories and commits structured changes through ownership, scope and version checks. Business state and orchestration have separate SQLite stores. MemoryService uses the Hy-Memory SDK. Configured remote services supply model inference and embeddings. Raw HealthKit samples stay on iPhone and model credentials stay on the Mac.</desc>
+  <desc id="desc">iPhone exchanges chat, selected health summaries and task updates with a paired cloud Host. Along Agent runs in DeepSeek Harness. Source and Engine persist and dispatch work; chat passes through a Router, while health and due-work events can dispatch a Worker directly. The Worker reads context and governed memories and commits structured changes through ownership, scope and version checks. Business state and orchestration have separate SQLite stores. MemoryService uses the Hy-Memory SDK. Configured remote services supply model inference and embeddings. Raw HealthKit samples stay on iPhone and model credentials stay on the service.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6" fill="none" stroke="#806b92" stroke-width="1.2"/></marker>
     <style>
@@ -18,10 +18,10 @@
   </defs>
   <rect x=".5" y=".5" width="1439" height="583" rx="16" fill="#faf8fc" stroke="#eee8f3"/>
   <text x="32" y="31" class="kicker">ALONG / TECHNICAL ARCHITECTURE</text>
-  <text x="1408" y="31" text-anchor="end" class="note">CURRENT IMPLEMENTATION · 16 NOV 2026</text>
+  <text x="1408" y="31" text-anchor="end" class="note">CURRENT IMPLEMENTATION · 28 NOV 2026</text>
 
   <rect x="260" y="64" width="900" height="478" rx="14" fill="#f0ebf5" stroke="#e0d8e7"/>
-  <text x="282" y="87" class="kicker">MAC / ALONG AGENT · DEEPSEEK HARNESS</text>
+  <text x="282" y="87" class="kicker">CLOUD / ALONG AGENT · DEEPSEEK HARNESS</text>
 
   <rect x="32" y="124" width="190" height="240" rx="10" class="box"/>
   <text x="50" y="159" class="title">iPhone</text>
@@ -103,7 +103,7 @@
   <rect x="1220" y="404" width="188" height="124" rx="10" class="box"/>
   <text x="1238" y="434" style="font-size:16px;font-weight:600">Data boundaries</text>
   <text x="1238" y="463" class="small">Raw samples: iPhone</text>
-  <text x="1238" y="487" class="small">Credentials: Mac</text>
+  <text x="1238" y="487" class="small">Credentials: service</text>
   <text x="1238" y="511" class="note">Share chosen summaries</text>
   <text x="32" y="568" class="note">Solid: state &amp; execution · Dashed: context &amp; model calls</text>
 </svg>
