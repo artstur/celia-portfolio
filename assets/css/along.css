@@ -1,5 +1,5 @@
 /* Keep media inside a comfortable viewport budget, including its caption. */
-.along-case { --along-media-height: min(36rem, calc(100svh - 12rem)); }
+.along-case { --along-media-height: min(36rem, calc(100svh - 12rem)); --along-content-width: 900px; }
 .along-hero {
   display: grid;
   grid-template-columns: minmax(0, 400px) minmax(0, 420px);
@@ -66,11 +66,15 @@
   object-fit: contain;
 }
 .along-case .site-work-detail-page-template { padding-block: clamp(2rem, 5vw, 4rem); }
-.along-case .site-work-detail-page-template-header { max-width: 60rem; margin-inline: auto; }
+/* Match the existing architecture diagram's inset, including shared 10px padding. */
+.along-case .site-work-detail-page-template-header,
+.along-case .site-work-detail-page-template-two-text { max-width: calc(var(--along-content-width) + 20px); margin-inline: auto; }
+.along-case .site-work-detail-page-template-two-text { padding-inline: 10px; }
 .along-progress-screens .site-work-detail-page-template-chart-with-content,
 .along-moment,
 .along-sleep {
-  max-width: 62.5rem;
+  max-width: calc(var(--along-content-width) + 20px);
+  padding-inline: 10px;
   margin-inline: auto;
   gap: clamp(2rem, 6vw, 5rem);
 }
@@ -94,7 +98,7 @@
 .along-screens a,
 .along-architecture a { color: inherit; text-decoration: underline; }
 #architecture { scroll-margin-top: 48px; }
-.along-architecture { max-width: 900px; margin: 1.5rem auto 2rem; padding: 0; }
+.along-architecture { width: calc(100% - 20px); max-width: var(--along-content-width); margin: 1.5rem auto 2rem; padding: 0; }
 .along-architecture-frame { display: block; }
 .along-architecture-frame img { width: 100%; height: auto; max-height: clamp(240px, calc(100svh - 300px), 420px); object-fit: contain; }
 .along-architecture-frame:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
@@ -123,7 +127,7 @@
 .along-capture figcaption p { font: 1rem/1.5 'Myriad Pro', Arial, sans-serif; color: #59525f; margin: 0; }
 .along-capture a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .along-capture a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
-.along-notification { max-width: 28rem; margin-top: 2rem; }
+.along-notification { max-width: 24rem; margin-top: 2rem; }
 #everyday-moments,
 #adaptive-bedtime { scroll-margin-top: 48px; }
 @media (max-width: 767px) {
