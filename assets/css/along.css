@@ -1,13 +1,14 @@
-/* Typography and spacing come from the shared work templates. */
+/* Keep media inside a comfortable viewport budget, including its caption. */
+.along-case { --along-media-height: min(36rem, calc(100svh - 12rem)); }
 .along-hero {
   display: grid;
-  grid-template-columns: minmax(0, 400px) minmax(0, 480px);
+  grid-template-columns: minmax(0, 400px) minmax(0, 420px);
   align-items: center;
   justify-content: center;
-  gap: 64px;
+  gap: 72px;
   height: auto;
-  min-height: 640px;
-  padding: 64px 6%;
+  min-height: 560px;
+  padding: 56px 6%;
   background: radial-gradient(ellipse at 76% 45%, #e5dced 0, #eee8f5 44%, #f5f1f8 100%);
 }
 .along-hero .site-work-detail-front-info { display: block; min-height: 0; margin: 0; width: 100%; }
@@ -26,7 +27,8 @@
 .along-hero .site-work-detail-front-info-btn a { padding-inline: 30px; }
 .along-hero .work-front-screens { display: flex; align-items: center; justify-content: center; gap: 24px; }
 .along-hero .work-front-screen {
-  flex: 0 1 210px;
+  flex: 0 1 185px;
+  max-width: calc(var(--along-media-height) * .46);
   min-width: 0;
   margin: 0;
   padding: 6px;
@@ -48,7 +50,7 @@
   .along-hero .site-work-detail-front-info { max-width: 400px; margin: 0 auto; }
   .along-hero .site-work-detail-front-info-box { padding: 24px 20px; }
   .along-hero .site-work-detail-front-info-content { margin-top: 0; }
-  .along-hero .work-front-screens { width: 100%; max-width: 300px; margin: 10px auto; }
+  .along-hero .work-front-screens { width: 100%; max-width: 260px; margin: 10px auto; }
   .along-hero .work-front-screen { border-radius: 19px; padding: 4px; }
   .along-hero .work-front-screen img { border-radius: 14px; }
   .along-hero .work-front-screen:first-child { transform: translateY(10px) rotate(-3deg); }
@@ -56,16 +58,43 @@
 }
 .along-screens img {
   display: block;
-  max-height: 38rem;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--along-media-height);
+  margin-inline: auto;
   object-fit: contain;
 }
-.along-progress-screens img { width: auto; max-width: 100%; max-height: 53rem; margin-inline: auto; }
+.along-case .site-work-detail-page-template { padding-block: clamp(2rem, 5vw, 4rem); }
+.along-case .site-work-detail-page-template-header { max-width: 60rem; margin-inline: auto; }
+.along-progress-screens .site-work-detail-page-template-chart-with-content,
+.along-moment,
+.along-sleep {
+  max-width: 62.5rem;
+  margin-inline: auto;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.along-progress-screens .site-work-detail-page-template-chart-with-content-img { flex: 0 1 20rem; }
+.along-progress-screens.site-work-detail-page-template-two-chart {
+  max-width: 48rem;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 4rem);
+  margin: 1.5rem auto;
+  padding: 0;
+}
+.along-progress-screens .site-work-detail-page-template-two-chart-img { flex: 1; min-width: 0; padding: 0; }
+.along-progress-screens .site-work-detail-page-template-two-chart-img p {
+  width: 100%;
+  max-width: 20rem;
+  margin: 1rem auto 0;
+  text-align: center;
+}
 #goal-data-sources,
 #changing-the-plan { scroll-margin-top: 48px; }
 .along-screens a,
 .along-architecture a { color: inherit; text-decoration: underline; }
 #architecture { scroll-margin-top: 48px; }
-.along-architecture { max-width: 1000px; margin: 0 auto 1.5rem; padding: 0; }
+.along-architecture { max-width: 900px; margin: 1.5rem auto 2rem; padding: 0; }
 .along-architecture-frame { display: block; }
 .along-architecture-frame img { width: 100%; height: auto; max-height: clamp(240px, calc(100svh - 300px), 420px); object-fit: contain; }
 .along-architecture-frame:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
@@ -74,25 +103,42 @@
 .along-architecture figcaption a { white-space: nowrap; }
 /* Real-use captures retain their source proportions and a full-resolution link. */
 .along-moment,
-.along-sleep { align-items: center; gap: 6%; }
+.along-sleep { align-items: center; justify-content: center; }
 .along-capture { flex: 1; min-width: 0; margin: 0; }
 .along-capture > a { display: block; cursor: zoom-in; }
-.along-capture img { display: block; width: 100%; height: auto; border: 1px solid #e6e2e9; border-radius: 12px; }
-.along-moment > .along-capture { max-width: 490px; }
-.along-sleep > .along-capture { max-width: 400px; margin-inline: auto; }
-.along-capture figcaption { margin-top: 12px; }
+.along-capture img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--along-media-height);
+  margin-inline: auto;
+  object-fit: contain;
+  border: 1px solid #e6e2e9;
+  border-radius: 10px;
+}
+.along-moment > .along-capture { flex: 0 1 25rem; max-width: 25rem; }
+.along-sleep > .along-capture { flex: 0 1 19rem; max-width: 19rem; margin-inline: auto; }
+.along-capture figcaption { margin-top: 1rem; }
 .along-capture figcaption p { font: 1rem/1.5 'Myriad Pro', Arial, sans-serif; color: #59525f; margin: 0; }
 .along-capture a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .along-capture a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
-.along-notification { margin-top: 28px; }
-.along-progress-screens .site-work-detail-page-template-two-chart-img { min-width: 0; }
+.along-notification { max-width: 28rem; margin-top: 2rem; }
 #everyday-moments,
 #adaptive-bedtime { scroll-margin-top: 48px; }
 @media (max-width: 767px) {
   .along-moment,
-  .along-sleep { gap: 28px; }
-  .along-moment > .along-capture { width: 100%; max-width: 440px; }
-  .along-sleep > .along-capture { width: 100%; max-width: 380px; }
+  .along-sleep,
+  .along-progress-screens .site-work-detail-page-template-chart-with-content {
+    flex-direction: column;
+    gap: 2rem;
+    padding-block: 1.5rem;
+  }
+  .along-progress-screens .site-work-detail-page-template-chart-with-content--reversed { flex-direction: column-reverse; }
+  .along-moment > .along-capture,
+  .along-sleep > .along-capture { flex: none; width: 100%; max-width: 20rem; }
+  .along-progress-screens .site-work-detail-page-template-chart-with-content-img { flex: none; width: 100%; }
+  .along-progress-screens.site-work-detail-page-template-two-chart { flex-direction: column; gap: 2.5rem; }
   .along-capture figcaption p { font-size: .875rem; }
-  .along-progress-screens img { max-height: none; }
+  .along-notification { margin-top: 1.5rem; }
 }
