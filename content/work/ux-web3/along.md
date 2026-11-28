@@ -1,6 +1,6 @@
 ---
 title: "Along | Celia Shuyue Li"
-description: "Designing a personal goal agent that recommends relevant data sources and replans tasks as a conversation changes, from an OKX financial review to a gentler weekend hike."
+description: "Designing a personal goal agent through daily use: a yoga reminder on Apple Watch, an earlier bedtime nudge after two late nights, and plans that adapt as context changes."
 type: 'ux-web3'
 layout: 'along'
 accent_color: '#705883'
