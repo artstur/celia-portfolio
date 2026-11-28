@@ -1,0 +1,12 @@
+{{/* Responsive real-use capture. Full-size link always retains the complete source. */}}
+{{ $source := resources.Get (printf "images/ux-web3/along/%s" .src) }}
+{{ $display := $source }}
+{{ with .crop }}{{ $display = $source.Crop . }}{{ end }}
+{{ $small := $display.Resize "640x webp q88" }}
+{{ $large := $display.Resize (printf "%dx webp q90" (math.Min 1280 $display.Width | int)) }}
+<figure class="along-capture {{ with .class }}{{ . }}{{ end }}">
+  <a href="{{ ($source | fingerprint).RelPermalink }}" aria-label="Open full-size capture: {{ .alt }}">
+    <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(max-width: 767px) 90vw, 640px" alt="{{ .alt }}" width="{{ $display.Width }}" height="{{ $display.Height }}" loading="lazy" decoding="async">
+  </a>
+  <figcaption><p>{{ .caption }} <a href="{{ ($source | fingerprint).RelPermalink }}">Open full-size image</a></p></figcaption>
+</figure>
