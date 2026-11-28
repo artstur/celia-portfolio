@@ -36,9 +36,9 @@
       </div>
       <div class="site-work-detail-page-template-chart-with-content along-moment">
         {{ partial "work/along-capture.html" (dict
-          "src" "friday-yoga-watch.jpg"
+          "src" "friday-yoga-watch-natural.png"
           "alt" "Actual photo of an Apple Watch at 6:00, showing Along’s reminder to go to the booked Friday 18:00 yoga class, with the sunset outside the office behind it."
-          "caption" "Friday, 18:00 · A real reminder, on my wrist as I finished work."
+          "caption" "Friday, 18:00 · A real reminder, on my wrist as I finished work. Light skin retouch."
         ) }}
         <div class="site-work-detail-page-template-chart-with-content-text">
           <h4>The plan reaches me in daily life</h4>
@@ -72,8 +72,12 @@
         </div>
         {{ partial "work/along-capture.html" (dict
           "src" "bedtime-task-reasoning.png"
+          "highlights" (slice
+            (dict "x" 530 "y" 1750 "width" 555 "height" 52)
+            (dict "x" 112 "y" 1820 "width" 490 "height" 52)
+          )
           "alt" "Actual Along task detail explaining why the daily wind-down reminder moved from 00:30 to 23:30 after two late nights, while the 02:00 lights-out goal and reminder frequency remain unchanged."
-          "caption" "The task keeps the reason for the change visible. Actual iPhone capture."
+          "caption" "The task keeps the reason for the change visible. Actual iPhone capture; key decision highlighted."
         ) }}
       </div>
       <div class="site-work-detail-page-template-header">
