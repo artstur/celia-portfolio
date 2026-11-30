@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1130" viewBox="0 0 2000 1130" role="img" aria-labelledby="title desc"><title id="title">Along event sources</title><desc id="desc">A source classification tree. A recorded event can represent a user input, a data update, task feedback, a data-source state change, or a scheduled occurrence becoming due. Each source uses its own protocol. This tree describes possible facts rather than mandatory dispatch.</desc><defs><style>text{font-family:Arial,sans-serif;fill:#302b36}.kicker{font-size:16px;font-weight:700;letter-spacing:1.1px;fill:#806b92}.heading{font-size:28px;font-weight:600}.body{font-size:22px;fill:#5c5565}.small{font-size:19px;fill:#6c6474}.line{fill:none;stroke:#9a86ad;stroke-width:2}.node{fill:#fff;stroke:#ded4e7;stroke-width:1.5}</style></defs><rect x="1" y="1" width="1998" height="1128" rx="22" fill="#faf8fc" stroke="#e8e1ee"/>
+<text x="40" y="48" class="kicker">ALONG / WHAT CAN BE AN EVENT?</text>
+<text x="1960" y="48" class="small" text-anchor="end">SOURCE SNAPSHOT · 30 NOV 2026</text>
+<text x="40" y="112" class="heading">An event records a fact that has happened.</text>
+<text x="40" y="154" class="body">One concept branches into several sources of change.</text>
+<path d="M350 575H420M420 267V875" class="line"/>
+<path d="M420 267H490" class="line"/>
+<path d="M880 267H1015M1015 231V303M1015 231H1080M1015 303H1080" class="line"/>
+<rect x="490" y="205" width="390" height="124" rx="13" class="node"/>
+<text x="514" y="248" class="heading">User input</text>
+<text x="514" y="289" class="small">A person changes the conversation</text>
+<rect x="1080" y="205" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="239" class="body">A new message arrives</text>
+<rect x="1080" y="277" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="311" class="body">The user changes a requirement</text>
+<path d="M420 419H490" class="line"/>
+<path d="M880 419H1015M1015 383V455M1015 383H1080M1015 455H1080" class="line"/>
+<rect x="490" y="357" width="390" height="124" rx="13" class="node"/>
+<text x="514" y="400" class="heading">Data update</text>
+<text x="514" y="441" class="small">Authorized data is updated</text>
+<rect x="1080" y="357" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="391" class="body">A health summary is updated</text>
+<rect x="1080" y="429" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="463" class="body">Account or activity data is refreshed</text>
+<path d="M420 571H490" class="line"/>
+<path d="M880 571H1015M1015 535V607M1015 535H1080M1015 607H1080" class="line"/>
+<rect x="490" y="509" width="390" height="124" rx="13" class="node"/>
+<text x="514" y="552" class="heading">Task feedback</text>
+<text x="514" y="593" class="small">The user reports an outcome</text>
+<rect x="1080" y="509" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="543" class="body">The user confirms a task is done</text>
+<rect x="1080" y="581" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="615" class="body">The user skips this occurrence</text>
+<path d="M420 723H490" class="line"/>
+<path d="M880 723H1015M1015 687V759M1015 687H1080M1015 759H1080" class="line"/>
+<rect x="490" y="661" width="390" height="124" rx="13" class="node"/>
+<text x="514" y="704" class="heading">Data-source state</text>
+<text x="514" y="745" class="small">An authorized source changes</text>
+<rect x="1080" y="661" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="695" class="body">A data source becomes ready</text>
+<rect x="1080" y="733" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="767" class="body">Fresh account data becomes available</text>
+<path d="M420 875H490" class="line"/>
+<path d="M880 875H1015M1015 839V911M1015 839H1080M1015 911H1080" class="line"/>
+<rect x="490" y="813" width="390" height="124" rx="13" class="node"/>
+<text x="514" y="856" class="heading">Scheduled occurrence</text>
+<text x="514" y="897" class="small">A persisted plan reaches its time</text>
+<rect x="1080" y="813" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="847" class="body">A reminder occurrence becomes due</text>
+<rect x="1080" y="885" width="850" height="52" rx="13" class="node"/>
+<text x="1104" y="919" class="body">An authorized review time arrives</text>
+<rect x="40" y="482" width="310" height="186" rx="13" class="node" style="fill:#eee8f4"/>
+<text x="66" y="532" class="heading">Event</text>
+<text x="66" y="577" class="body">A recorded fact</text>
+<text x="66" y="614" class="small">Time · source · details</text>
+<text x="40" y="1006" class="small">The tree groups sources conceptually. Phone inputs, source updates and scheduled occurrences use their own protocols.</text>
+<text x="40" y="1046" class="small">Along evaluates ownership, relevance and trigger conditions to decide whether the recorded fact leads to work.</text>
+<text x="40" y="1090" class="small">Examples illustrate supported kinds of facts. They describe no personal data or observed execution.</text>
+</svg>

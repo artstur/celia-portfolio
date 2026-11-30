@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1130" viewBox="0 0 2000 1130" role="img"><title>ALONG / DYNAMIC TASK LIFECYCLE</title><desc>The user task, its trigger and each activation occurrence have separate persisted states. A recurring task remains open while each authorized occurrence is handled.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 7 4 0 8" fill="none" stroke="#806b92" stroke-width="1.5"/></marker><style>text{font-family:Arial,sans-serif;fill:#302b36}.title{font-size:28px;font-weight:600}.body{font-size:22px;fill:#5c5565}.small{font-size:19px;fill:#6c6474}.note{font-size:17px;fill:#817889}.label{font-size:16px;letter-spacing:1.1px;font-weight:700;fill:#806b92}.box{fill:white;stroke:#ded4e7;stroke-width:1.5}.flow{fill:none;stroke:#806b92;stroke-width:2;marker-end:url(#arrow)}.context{stroke-dasharray:7 5}</style></defs><rect x="1" y="1" width="1998" height="1128" rx="22" fill="#faf8fc" stroke="#e8e1ee"/>
+<text x="40" y="48" class="label">ALONG / DYNAMIC TASK LIFECYCLE</text>
+<text x="1960" y="48" class="note" text-anchor="end">SOURCE SNAPSHOT · 30 NOV 2026</text>
+<text x="40" y="112" class="title">One task, three kinds of state</text>
+<text x="40" y="153" class="body">A task can remain open while its trigger waits and individual occurrences finish.</text>
+<rect x="40" y="198" width="1920" height="213" rx="17" fill="#eee8f4" stroke="#ded4e7"/>
+<text x="66" y="240" class="label">TASK STATUS</text>
+<text x="66" y="278" class="small">The user commitment</text>
+<rect x="410" y="222" width="330" height="140" rx="13" class="box"/>
+<text x="434" y="265" class="title">open</text>
+<text x="434" y="311" class="body">Active / still to be done</text>
+<rect x="1040" y="222" width="330" height="140" rx="13" class="box"/>
+<text x="1064" y="265" class="title">done</text>
+<text x="1064" y="311" class="body">Whole task completed</text>
+<rect x="1600" y="222" width="330" height="140" rx="13" class="box"/>
+<text x="1624" y="265" class="title">cancelled</text>
+<text x="1624" y="311" class="body">Future work stopped</text>
+<path d="M740 265H1040" class="flow"/>
+<text x="890" y="250" class="note" text-anchor="middle">One-off completion</text>
+<path d="M575 362V387H1765V362" class="flow"/>
+<text x="1240" y="380" class="note" text-anchor="middle">Explicit cancellation</text>
+<rect x="40" y="443" width="1920" height="290" rx="17" fill="#eee8f4" stroke="#ded4e7"/>
+<text x="66" y="485" class="label">TRIGGER STATE</text>
+<text x="66" y="522" class="small">When work may start</text>
+<rect x="410" y="467" width="410" height="210" rx="13" class="box"/>
+<text x="434" y="510" class="title">Before activation</text>
+<text x="434" y="556" class="body">Immediate → pending</text>
+<text x="434" y="590" class="body">Time → scheduled</text>
+<text x="434" y="624" class="body">Event / missing input → waiting</text>
+<rect x="910" y="485" width="310" height="165" rx="13" class="box"/>
+<text x="934" y="528" class="title">running</text>
+<text x="934" y="574" class="body">This activation is claimed</text>
+<text x="934" y="608" class="body">Work may still be queued</text>
+<rect x="1320" y="467" width="610" height="210" rx="13" class="box"/>
+<text x="1344" y="510" class="title">After processing</text>
+<text x="1344" y="556" class="body">One-off trigger → settled</text>
+<text x="1344" y="590" class="body">Valid repeat → scheduled / waiting</text>
+<text x="1344" y="624" class="body">Task cancelled → cancelled</text>
+<path d="M820 558H910" class="flow"/>
+<path d="M1220 558H1320" class="flow"/>
+<path d="M1480 677V708H615V677" class="flow"/>
+<text x="1020" y="700" class="note" text-anchor="middle">Next occurrence requires an authorized plan</text>
+<rect x="40" y="765" width="1920" height="235" rx="17" fill="#eee8f4" stroke="#ded4e7"/>
+<text x="66" y="807" class="label">OCCURRENCE</text>
+<text x="66" y="844" class="small">One durable activation</text>
+<rect x="410" y="790" width="300" height="140" rx="13" class="box"/>
+<text x="434" y="833" class="title">pending</text>
+<text x="434" y="879" class="body">Recorded once</text>
+<rect x="810" y="790" width="300" height="140" rx="13" class="box"/>
+<text x="834" y="833" class="title">dispatched</text>
+<text x="834" y="879" class="body">Handed to execution</text>
+<rect x="1210" y="790" width="300" height="140" rx="13" class="box"/>
+<text x="1234" y="833" class="title">settled</text>
+<text x="1234" y="879" class="body">This activation handled</text>
+<rect x="1610" y="790" width="320" height="140" rx="13" class="box"/>
+<text x="1634" y="833" class="title">invalidated</text>
+<text x="1634" y="879" class="body">Inputs or plan changed</text>
+<path d="M710 851H810" class="flow"/>
+<path d="M1110 851H1210" class="flow"/>
+<path d="M960 930V973H1770V930" class="flow context"/>
+<text x="1370" y="962" class="note" text-anchor="middle">Pending / dispatched + stale inputs</text>
+<text x="40" y="1045" class="small">Recurring example: task stays open → this week’s reminder / action → record this occurrence → next authorized week.</text>
+<text x="40" y="1090" class="note">Reminder queued or sent ≠ user action completed. Trigger running ≠ model running. Execution reports are tracked separately.</text>
+</svg>
