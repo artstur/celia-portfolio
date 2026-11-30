@@ -113,19 +113,19 @@
     <div class="container">
       <div class="site-work-detail-page-template-header">
         <h3>04. A Different Goal Needs Different Evidence</h3>
-        <p>A trading review needs its own context. An OKX review request produced tasks to document entry, exit and position-sizing rules and gather trading records. Along recommended the relevant source and explained why it would help.</p>
+        <p>A trading review needs its own context. My OKX goal is to follow positions and review trading activity each week. Along pairs the work with a relevant source and explains why it would help.</p>
       </div>
-      {{ $okxCapture := partial "work/image-url.html" "/images/ux-web3/along/okx-source-recommendation.webp" }}
+      {{ $okxCapture := partial "work/image-url.html" "/images/ux-web3/along/okx-goal-and-source-long.webp" }}
       <div class="along-screens along-progress-screens">
         {{ partial "work/media-text-block.html" (dict
           "reverse" true
           "imageSrc" $okxCapture
-          "imageAlt" "Actual Along iPhone trading-review goal, with tasks to document rules and gather records, and an OKX recommendation card showing the account is not yet connected."
+          "imageAlt" "Two actual November 30 Along iPhone captures stitched into one continuous view: the OKX position-monitoring and weekly-review goal, three tasks, and the Agent-recommended read-only source reporting an iPhone connection and a summary received by the cloud. Authorization is still pending and analysis tasks show running."
           "title" "Make the missing context visible"
           "paragraphs" (slice
-            "The recommendation connects the source to the goal. I can see what the review needs before deciding whether to connect my account."
-            "This November 17 capture shows the recommendation stage, with OKX disconnected. A later read-only flow recovered a historical analysis result; fresh collection is currently unavailable in the cloud runtime."
-            (printf "Actual iPhone capture · <a href='%s'>Open full-size screenshot</a>" $okxCapture)
+            "The recommendation connects the source to the goal. The same page brings together the ongoing goal, its tasks and the context they need."
+            "The source card reports that the iPhone is connected and the cloud has received a summary. The authorization task still shows pending, while reading trading history and monitoring positions show running. The capture preserves these distinct states; a completed analysis is not shown."
+            (printf "Actual iPhone captures · November 30 · Stitched with the overlap removed · <a href='%s'>Open full-size screenshot</a>" $okxCapture)
           )
         ) }}
       </div>
