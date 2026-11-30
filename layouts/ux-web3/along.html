@@ -132,10 +132,37 @@
     </div>
   </div>
 
+  <div id="execution-tickets" class="site-work-detail-page-template">
+    <div class="container">
+      <div class="site-work-detail-page-template-header">
+        <h3>05. See What the Super Agent Actually Did</h3>
+        <p>Continuing a goal also means being able to inspect the work behind it. Along Tickets shows why a review ran, which Super Agent worker handled it, and the result recorded for that goal. These November 30 captures show two different execution paths.</p>
+        <h4>A health review makes one small change</h4>
+        <p>The completed daily review adds a light walk while keeping my goal, existing reminders, yoga schedule and weekend research in place. A separate due-task review keeps the yoga booking reminder unchanged. I can read both what changed and what the agent chose to preserve.</p>
+      </div>
+      {{ partial "work/along-capture.html" (dict
+        "src" "superagent-health-tickets.webp"
+        "class" "along-ticket-capture"
+        "alt" "Actual Along Tickets screen for the health routine on November 30. Ended, accepted reviews record a light walking task added without changing the goal or other plans, and a yoga reminder kept unchanged."
+        "caption" "Health routine · Actual Super Agent execution records, November 30 · PDF badge removed; ticket content preserved."
+      ) }}
+      <div class="site-work-detail-page-template-header">
+        <h4>An OKX review keeps an unfinished attempt visible</h4>
+        <p>The scheduled reviews were accepted, but the worker became idle without a durable follow-up result, so the records remain running with a retry after backoff. Another entry ended because its scheduled task was superseded. The status and result explain where the work stopped; this capture does not establish a completed trading analysis.</p>
+      </div>
+      {{ partial "work/along-capture.html" (dict
+        "src" "superagent-okx-tickets.webp"
+        "class" "along-ticket-capture"
+        "alt" "Actual Along Tickets screen for the OKX goal on November 30. Two accepted reviews remain running after the worker became idle without a durable result; an ended review is marked superseded."
+        "caption" "OKX goal · Actual execution state at the November 30 capture · PDF badge removed; running, retry and superseded results preserved."
+      ) }}
+    </div>
+  </div>
+
   <div id="architecture" class="site-work-detail-page-template">
     <div class="container">
       <div class="site-work-detail-page-template-header">
-        <h3>05. Context That Continues Beyond the Phone</h3>
+        <h3>06. Context That Continues Beyond the Phone</h3>
         <p>On iPhone, Along handles chat, selected Apple Health summaries and native reminders. The personal workspace now runs on a paired cloud Host and Agent, so continuing a goal no longer depends on keeping my Mac awake. Configured model services provide inference and memory retrieval.</p>
       </div>
       {{ $architectureSvg := partial "work/image-url.html" "/images/ux-web3/along/architecture-overview.svg" }}
@@ -163,12 +190,12 @@
   <div class="site-work-detail-page-template">
     <div class="container">
       <div class="site-work-detail-page-template-header">
-        <h3>06. Evaluate the Decision and the Return Journey</h3>
+        <h3>07. Evaluate the Decision and the Return Journey</h3>
         <p>My role spans the product behavior, prompts and context, evaluation scenarios, and acceptance of the resulting experience. An earlier evaluation set covered 54 synthetic decisions across exercise, savings and Cantonese practice. Each replay gave the agent only what was known at the decision point.</p>
         <p>For Cantonese practice, understanding a phrase with subtitles and understanding it without them should lead to different next steps. For a reminder, a successful run is only part of the evidence: did it arrive, and did tapping it return to the intended task?</p>
         <h4>Current stage</h4>
-        <p>Along is a personal prototype I use on iPhone with a paired cloud workspace. The latest everyday evidence adds delivered reminders on iPhone and Apple Watch, and a bedtime task adjusted using recent sleep context. These moments show the plan reaching daily life; they do not yet establish a long-term change in habits. Notification tap-through, natural background health updates and offline recovery still need broader device validation. The public web demo uses sample data.</p>
-        <p>Updated November 28, 2026 · Real-use photos and screenshots from my own routine · <a href="https://github.com/artstur/Along/tree/187ed04af980bed7903579218d3300ee86b16c20">Installed App source</a> · <a href="https://github.com/artstur/Along/tree/4b33cd0964525cbe44a0278fdb7e6b8e2d8f84f9">Cloud Host source</a> · <a href="https://github.com/artstur/along-superagent/tree/ccc57ba64494ce528e7c27eff5539455bb09e3e9">Cloud Agent source</a></p>
+        <p>Along is a personal prototype I use on iPhone with a paired cloud workspace. Real-use evidence includes delivered reminders on iPhone and Apple Watch, a bedtime task adjusted using recent sleep context, and Super Agent tickets that expose completed reviews alongside unfinished attempts. These moments show the plan reaching daily life; they do not yet establish a long-term change in habits. Notification tap-through, natural background health updates and offline recovery still need broader device validation. The public web demo uses sample data.</p>
+        <p>Updated November 30, 2026 · Real-use photos, screenshots and execution records from my own routine · <a href="https://github.com/artstur/Along/tree/2ec186da5e2f09ace388afa02db86f62bc4088e3">Installed App source</a> · <a href="https://github.com/artstur/Along/tree/4b33cd0964525cbe44a0278fdb7e6b8e2d8f84f9">Cloud Host source</a> · <a href="https://github.com/artstur/along-superagent/tree/ccc57ba64494ce528e7c27eff5539455bb09e3e9">Cloud Agent source</a></p>
       </div>
     </div>
   </div>

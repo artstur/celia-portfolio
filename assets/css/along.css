@@ -128,6 +128,9 @@
 .along-capture a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .along-capture a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 .along-notification { max-width: 24rem; margin-top: 2rem; }
+.along-ticket-capture { width: calc(100% - 20px); max-width: 52rem; margin: 1.5rem auto 2.5rem; }
+.along-ticket-capture img { width: 100%; max-height: none; }
+#execution-tickets { scroll-margin-top: 48px; }
 #everyday-moments,
 #adaptive-bedtime { scroll-margin-top: 48px; }
 @media (max-width: 767px) {
