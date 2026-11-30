@@ -100,7 +100,7 @@
 #architecture { scroll-margin-top: 48px; }
 .along-architecture { width: calc(100% - 20px); max-width: var(--along-content-width); margin: 1.5rem auto 2rem; padding: 0; }
 .along-architecture-frame { display: block; }
-.along-architecture-frame img { width: 100%; height: auto; max-height: clamp(240px, calc(100svh - 300px), 420px); object-fit: contain; }
+.along-architecture-frame img { width: 100%; height: auto; object-fit: contain; }
 .along-architecture-frame:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 .along-architecture figcaption { padding: 10px 0 0; }
 .along-architecture figcaption p { margin: 0; font-size: 14px; line-height: 1.5; }
