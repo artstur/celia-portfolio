@@ -164,27 +164,44 @@
   <div id="architecture" class="site-work-detail-page-template">
     <div class="container">
       <div class="site-work-detail-page-template-header">
-        <h3>06. Context That Continues Beyond the Phone</h3>
-        <p>On iPhone, Along handles chat, selected Apple Health summaries and native reminders. The personal workspace now runs on a paired cloud Host and Agent, so continuing a goal no longer depends on keeping my Mac awake. Configured model services provide inference and memory retrieval.</p>
+        <h3>06. From Changing Context to Continuing Work</h3>
+        <p>A goal continues as circumstances change. A new message, fresh data or a scheduled review can all give Along a reason to reconsider the next step. The iPhone collects authorized inputs and presents the plan, while the paired cloud Host and Along Agent retain the context and execution history that let work continue.</p>
+        <h4>Events give changes a common meaning</h4>
+        <p>An event records something that happened. User input, data updates, task feedback, data-source state changes and scheduled occurrences are five sources of these facts. A health summary and refreshed account data are both examples of a data update. Along checks identity, relevance and the task's conditions before deciding whether a fact should lead to work.</p>
       </div>
-      {{ $architectureSvg := partial "work/image-url.html" "/images/ux-web3/along/architecture-overview.svg" }}
-
+      {{ $eventsSvg := partial "work/image-url.html" "/images/ux-web3/along/event-source-tree.svg" }}
       <figure class="site-work-detail-page-template-chart along-architecture">
-        <a class="along-architecture-frame" href="{{ $architectureSvg }}" aria-label="Open full-size Along technical architecture diagram">
-          <img src="{{ $architectureSvg }}" alt="Along architecture: iPhone connects through a paired cloud Host to the Engine, Router and Worker. Validated changes, governed memory and SQLite state support planning; configured remote services supply model inference and embeddings." width="1440" height="584" loading="lazy" decoding="async">
+        <a class="along-architecture-frame" href="{{ $eventsSvg }}" aria-label="Open full-size Along event source tree">
+          <img src="{{ $eventsSvg }}" alt="Event source tree with user input, data updates, task feedback, data-source state changes and scheduled occurrences. Health summaries are one data-update example." width="2000" height="1130" loading="lazy" decoding="async">
         </a>
-        <figcaption class="site-work-detail-page-template-caption"><p>Cloud workspace · Updated November 28 · <a href="{{ $architectureSvg }}">Open full-size diagram</a></p></figcaption>
+        <figcaption class="site-work-detail-page-template-caption"><p>Event sources · Code-informed conceptual grouping, November 30 · Each source retains its own protocol · <a href="{{ $eventsSvg }}">Open full-size diagram</a></p></figcaption>
       </figure>
-      {{ partial "work/two-text.html" (dict "columns" (slice
-        (dict "title" "Remember what should carry forward" "paragraphs" (slice
-          "Scheduled maintenance extracts lasting preferences from conversation. Valid memories can inform later planning across goals. Asking Along to forget withdraws a memory from future use while preserving the conversation history."
-        ))
-        (dict "title" "Continue only what was delegated" "paragraphs" (slice
-          "A daily reminder needs an explicit daily instruction. When a task comes due, the agent can review it and schedule the next occurrence within that instruction. Cancelling, completing or changing it to a one-off ends the repeat."
-        ))
-      )) }}
       <div class="site-work-detail-page-template-header">
-        <p>Raw HealthKit samples stay on the phone; selected summaries are shared with the paired service. The configured model and memory services process the context sent to them. Memory has passed isolated checks; its long-term usefulness is still being evaluated.</p>
+        <h4>Bring those facts into one decision loop</h4>
+        <p>The proposed architecture gives these inputs a shared, durable event entry. A thin scheduler reports that an authorized occurrence is due. Inside DSH Super Agent, the Router evaluates current intent, permissions and dependencies, then creates or resumes scoped work. A Worker carries out that attempt with the goal's context, tools and skills. Program checks validate ownership and the current version before changes are saved and results or reminder plans return to the phone.</p>
+        <p>MemoryService connects this loop to Hy-Memory for extraction and semantic recall, with governed facts and a SQLite fallback. It preserves the source and scope of memories and withdraws them from future use when the user asks Along to forget. Memory has passed isolated checks, while its long-term usefulness is still being evaluated.</p>
+      </div>
+      {{ $architectureSvg := partial "work/image-url.html" "/images/ux-web3/along/event-overall-architecture.svg" }}
+      <figure class="site-work-detail-page-template-chart along-architecture">
+        <a class="along-architecture-frame" href="{{ $architectureSvg }}" aria-label="Open full-size proposed Along event-driven architecture">
+          <img src="{{ $architectureSvg }}" alt="Proposed Along architecture with a shared event entry, DSH Super Agent Router, work queue and Worker, MemoryService with Hy-Memory, checked updates and results returning to iPhone." width="2400" height="1610" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="site-work-detail-page-template-caption"><p>Proposed architecture · November 30 · Unifying the existing event, source and scheduling adapters is planned work · <a href="{{ $architectureSvg }}">Open full-size diagram</a></p></figcaption>
+      </figure>
+      <div class="site-work-detail-page-template-header">
+        <h4>Keep the commitment and each attempt legible</h4>
+        <p>The implementation tracks three kinds of state. The task records whether the user's commitment is open, done or cancelled. Its trigger records when work can begin. An occurrence records one activation and its execution evidence. This lets a recurring task stay open while individual attempts finish, wait for input or become outdated.</p>
+        <p>For a weekly reminder, reaching the scheduled time creates one occurrence. The user's completion belongs to that occurrence, and a still-valid repeat plan permits the next one. Changing or cancelling the plan updates what can run next. Stable occurrence identities and version checks govern retries, while reminder delivery and the user's completion each retain their own evidence.</p>
+      </div>
+      {{ $taskStatesSvg := partial "work/image-url.html" "/images/ux-web3/along/dynamic-task-lifecycle.svg" }}
+      <figure class="site-work-detail-page-template-chart along-architecture">
+        <a class="along-architecture-frame" href="{{ $taskStatesSvg }}" aria-label="Open full-size Along dynamic task state diagram">
+          <img src="{{ $taskStatesSvg }}" alt="Three state layers for an Along dynamic task. Task status records open, done or cancelled, trigger state controls activation, and occurrence state records a single attempt." width="2000" height="1130" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="site-work-detail-page-template-caption"><p>Dynamic task lifecycle · Source snapshot, November 30 · The recurring reminder is an illustrative example · <a href="{{ $taskStatesSvg }}">Open full-size diagram</a></p></figcaption>
+      </figure>
+      <div class="site-work-detail-page-template-header">
+        <p>These diagrams connect implemented components with the next architectural step. Current inputs use separate adapters; the shared event entry is a proposal. Raw HealthKit samples and OKX keys stay on iPhone. Authorized summaries and bounded account history may reach the private service, and configured model and memory providers process the context sent to them. Provider setup, device permissions and actual notification delivery are verified separately.</p>
       </div>
     </div>
   </div>

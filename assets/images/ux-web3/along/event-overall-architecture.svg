@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1610" viewBox="0 0 2400 1610" role="img" aria-labelledby="title desc"><title id="title">Along event architecture with DSH Router, Worker and Hy-Memory</title><desc id="desc">Proposed overall architecture. Inputs and due occurrences enter a durable Event intake. Within DSH Super Agent, the Engine's Router decides work, a durable queue dispatches isolated Workers, and MemoryService supplies governed facts through Hy-Memory and SQLite fallback. Valid outcomes return to the phone and selectively inform future work.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 7 4 0 8" fill="none" stroke="#806b92" stroke-width="1.5"/></marker><style>text{font-family:Arial,sans-serif;fill:#302b36}.title{font-size:27px;font-weight:600}.body{font-size:22px;fill:#5c5565}.small{font-size:20px;fill:#6c6474}.note{font-size:18px;fill:#817889}.label{font-size:18px;font-weight:700;letter-spacing:1px;fill:#806b92}.flow{fill:none;stroke:#806b92;stroke-width:2;marker-end:url(#arrow)}.context{stroke-dasharray:7 6}.both{marker-start:url(#arrow)}</style></defs><rect x="1" y="1" width="2398" height="1608" rx="22" fill="#faf8fc" stroke="#e8e1ee"/>
+<text x="40" y="50" class="label">ALONG / PROPOSED OVERALL ARCHITECTURE</text>
+<text x="2360" y="50" class="note" text-anchor="end">DISCUSSION DRAFT · 30 NOV 2026</text>
+<text x="40" y="116" class="title">Events report change. The Router decides work. Workers execute with shared memory.</text>
+<text x="40" y="160" class="body">User messages, health changes, task feedback, source updates and due occurrences enter the same proposed event abstraction.</text>
+<rect x="330" y="215" width="1710" height="1140" rx="15" fill="#f5f0f8" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="360" y="256" class="label">CLOUD WORKSPACE</text>
+<rect x="640" y="285" width="1360" height="1030" rx="15" fill="#eee8f4" stroke="#d9cde4" stroke-width="1.5"/>
+<text x="670" y="326" class="label">DSH SUPER AGENT / DEEPSEEK HARNESS</text>
+<rect x="1010" y="355" width="615" height="405" rx="15" fill="#f8f5fb" stroke="#c7b7d7" stroke-width="1.5"/>
+<text x="1035" y="389" class="label">ENGINE · DECISION &amp; DISPATCH</text>
+<rect x="40" y="420" width="250" height="790" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="62" y="463" class="title">iPhone</text>
+<text x="62" y="511" class="body">User messages</text>
+<text x="62" y="546" class="body">Health summaries</text>
+<text x="62" y="581" class="body">Task feedback</text>
+<text x="62" y="616" class="body">OKX source data</text>
+<text x="62" y="668" class="small">Durable upload queue</text>
+<path d="M62 940H268" stroke="#e6ddeb"/>
+<text x="62" y="986" class="small">Chat &amp; task views</text>
+<text x="62" y="1022" class="small">Local reminders</text>
+<text x="62" y="1058" class="small">Task deep links</text>
+<rect x="365" y="420" width="225" height="350" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="387" y="463" class="title">Along Host</text>
+<text x="387" y="511" class="body">Pairing · HTTPS</text>
+<text x="387" y="546" class="body">Bound identity</text>
+<text x="387" y="581" class="body">Source adapters</text>
+<text x="387" y="616" class="body">Sync &amp; ACK</text>
+<path d="M290 595H365" class="flow both"/>
+<text x="327" y="574" class="note" text-anchor="middle">HTTPS</text>
+<path d="M590 595H680" class="flow"/>
+<rect x="680" y="420" width="290" height="350" rx="15" fill="#e7dced" stroke="#a68dbb" stroke-width="1.5"/>
+<text x="702" y="463" class="title">Event intake</text>
+<text x="702" y="511" class="body">A durable fact record</text>
+<text x="702" y="551" class="body">ID · type · time</text>
+<text x="702" y="586" class="body">Source · scoped payload</text>
+<text x="702" y="633" class="body">Validate · persist</text>
+<text x="702" y="668" class="body">Deduplicate retries</text>
+<text x="702" y="733" class="note">Shared abstraction*</text>
+<path d="M970 595H1040" class="flow"/>
+<rect x="1040" y="420" width="260" height="305" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="1062" y="463" class="title">Router</text>
+<text x="1062" y="511" class="body">Read current intent</text>
+<text x="1062" y="546" class="body">Judge relevance</text>
+<text x="1062" y="581" class="body">Check scope &amp; versions</text>
+<text x="1062" y="616" class="body">Check dependencies</text>
+<rect x="1330" y="420" width="265" height="305" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="1352" y="463" class="title">Work queue</text>
+<text x="1352" y="511" class="body">Create or attach work</text>
+<text x="1352" y="546" class="body">Durable tickets</text>
+<text x="1352" y="581" class="body">Bound to goal + event</text>
+<text x="1352" y="616" class="body">Record · wait · dispatch</text>
+<path d="M1300 595H1330" class="flow"/>
+<path d="M1595 595H1670" class="flow"/>
+<rect x="1670" y="420" width="290" height="350" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="1692" y="463" class="title">Worker</text>
+<text x="1692" y="511" class="body">Isolated DSH session</text>
+<text x="1692" y="546" class="body">Read goal context</text>
+<text x="1692" y="581" class="body">Plan · execute</text>
+<text x="1692" y="616" class="body">Bound tools &amp; skills</text>
+<text x="1692" y="733" class="small">One execution attempt</text>
+<rect x="1010" y="880" width="615" height="235" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="1035" y="923" class="title">MemoryService · Hy-Memory</text>
+<text x="1035" y="970" class="body">Hy-Memory backend · extract &amp; semantic recall</text>
+<text x="1035" y="1008" class="body">Governed facts · scope · provenance · forget</text>
+<text x="1035" y="1060" class="small">SQLite facts and fallback remain available</text>
+<path d="M1170 880V725" class="flow context"/>
+<text x="1185" y="815" class="note">Context</text>
+<path d="M1625 994H1645V817H1750V770" class="flow context"/>
+<text x="1655" y="809" class="note">Context</text>
+<rect x="1670" y="880" width="290" height="235" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="1692" y="923" class="title">Check &amp; apply</text>
+<text x="1692" y="971" class="body">Ownership &amp; version</text>
+<text x="1692" y="1006" class="body">Commit valid changes</text>
+<text x="1692" y="1041" class="body">Publish results</text>
+<text x="1692" y="1076" class="body">Keep execution evidence</text>
+<path d="M1815 770V880" class="flow"/>
+<text x="1830" y="828" class="note">Proposed outcome</text>
+<rect x="365" y="920" width="225" height="195" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="387" y="963" class="title">Scheduler</text>
+<text x="387" y="1011" class="body">Read due plans</text>
+<text x="387" y="1046" class="body">Occurrence ID</text>
+<text x="387" y="1081" class="body">Emit due event</text>
+<path d="M477 920V832H825V770" class="flow"/>
+<text x="540" y="821" class="note">Due occurrence</text>
+<rect x="680" y="1190" width="1280" height="100" rx="15" fill="#fff" stroke="#ded4e7" stroke-width="1.5"/>
+<text x="702" y="1226" class="title">Goal tasks &amp; business state</text>
+<text x="702" y="1265" class="small">Goals · tasks · chat · source facts · memory</text>
+<path d="M1340 1207V1274" stroke="#e6ddeb"/>
+<text x="1365" y="1226" class="title">Execution records</text>
+<text x="1365" y="1265" class="small">Occurrences · tickets · outcomes</text>
+<path d="M1815 1115V1190" class="flow"/>
+<path d="M680 1240H477V1115" class="flow"/>
+<text x="490" y="1176" class="note">Valid next due plan</text>
+<path d="M825 1290V1330H350V740H365" class="flow"/>
+<text x="367" y="1318" class="small">Tasks · results · reminder plans</text>
+<text x="1010" y="1155" class="note">Long-lived goal tasks and bounded execution attempts retain separate state.</text>
+<path d="M1960 1000H1980V366H825V420" class="flow context"/>
+<text x="825" y="357" class="note">Relevant outcome facts</text>
+<rect x="2090" y="420" width="270" height="590" rx="15" fill="#fff" stroke="#b5a3c5" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="2112" y="463" class="title">Remote services</text>
+<text x="2112" y="512" class="body">LLM inference</text>
+<text x="2112" y="552" class="body">Public search / fetch</text>
+<text x="2112" y="592" class="body">Memory extraction</text>
+<text x="2112" y="632" class="body">Embeddings</text>
+<text x="2112" y="920" class="small">Configured providers</text>
+<text x="2112" y="956" class="small">Bound to each role</text>
+<path d="M1170 420V405H990V342H2225V420" class="flow context"/>
+<text x="1590" y="334" class="note">Router model calls</text>
+<path d="M1960 600H2090" class="flow context"/>
+<path d="M1317 1115V1140H2020V970H2090" class="flow context"/>
+<text x="2035" y="1127" class="note">API</text>
+<text x="40" y="1417" class="small">* Proposed unification. Current phone, source and scheduled inputs keep their separate adapters and protocols.</text>
+<text x="40" y="1462" class="small">MemoryService governs stored facts; Hy-Memory supplies extraction and semantic retrieval. Backend and provider enablement depend on deployment.</text>
+<text x="40" y="1507" class="small">Outcome facts wake relevant subscribed checks. Stable identity, versions and valid authorization govern retries and renewal.</text>
+<text x="40" y="1563" class="note">Solid · delivery and state changes     /     Dashed · context, service calls and selectively consumed follow-up facts</text>
+</svg>
