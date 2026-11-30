@@ -1,4 +1,4 @@
-{{/* Responsive real-use capture. Annotations keep the original raster text intact. */}}
+{{/* Responsive real-use capture. Annotations keep original text; fullResolution skips preview downsampling. */}}
 {{ $source := resources.Get (printf "images/ux-web3/along/%s" .src) }}
 {{ $display := $source }}
 {{ with .crop }}{{ $display = $source.Crop . }}{{ end }}
@@ -14,7 +14,7 @@
 {{ end }}
 <figure class="along-capture {{ with .class }}{{ . }}{{ end }}">
   <a href="{{ $full }}" aria-label="Open full-size capture: {{ .alt }}">
-    {{ if .highlights }}
+    {{ if or .highlights .fullResolution }}
       <img src="{{ $full }}" alt="{{ .alt }}" width="{{ $display.Width }}" height="{{ $display.Height }}" loading="lazy" decoding="async">
     {{ else }}
       {{ $small := $display.Resize "640x webp q88" }}
