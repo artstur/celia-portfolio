@@ -1,8 +1,10 @@
 ---
 title: "Along | Celia Shuyue Li"
 description: "Designing a personal goal agent through daily use: a yoga reminder on Apple Watch, an earlier bedtime nudge after two late nights, and plans that adapt as context changes."
-type: 'ux-web3'
+type: 'product-design'
 layout: 'along'
+aliases:
+  - /work/ux-web3/along/
 accent_color: '#705883'
 accent_surface_color: '#eae3f2'
 work_header_title: "Along"
