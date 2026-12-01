@@ -33,7 +33,7 @@ disableKinds     = ["taxonomy", "term"]
   [[menu.nav]]
     parent = "Work"
     name = "Product Design"
-    url = "work/ux-web3/"
+    url = "work/product-design/"
     weight  = 3
 
 # Site Params

@@ -53,17 +53,17 @@
       <sub>JunctionScape</sub>
     </td>
     <td valign="top">
-      <a href="https://celiasy.com/work/ux-web3/along/"><img src="assets/images/ux-web3/along/cover.webp" alt="Along"></a><br>
+      <a href="https://celiasy.com/work/product-design/along/"><img src="assets/images/ux-web3/along/cover.webp" alt="Along"></a><br>
       <sub>Along</sub><br><br>
-      <a href="https://celiasy.com/work/ux-web3/self-evolving-ai-workbench/"><img src="assets/images/ux-web3/self-evolving-ai-workbench/cover.jpg" alt="Self-Evolving AI Workbench"></a><br>
+      <a href="https://celiasy.com/work/product-design/self-evolving-ai-workbench/"><img src="assets/images/ux-web3/self-evolving-ai-workbench/cover.jpg" alt="Self-Evolving AI Workbench"></a><br>
       <sub>Self-Evolving AI Workbench</sub><br><br>
-      <a href="https://celiasy.com/work/ux-web3/armadillo/"><img src="https://cdn.celiasy.com/images/index/compressed/8.jpg" alt="Armadillo"></a><br>
+      <a href="https://celiasy.com/work/product-design/armadillo/"><img src="https://cdn.celiasy.com/images/index/compressed/8.jpg" alt="Armadillo"></a><br>
       <sub>Armadillo</sub><br><br>
-      <a href="https://celiasy.com/work/ux-web3/trust-finance/"><img src="https://cdn.celiasy.com/images/index/compressed/9.jpg" alt="Trust Finance"></a><br>
+      <a href="https://celiasy.com/work/product-design/trust-finance/"><img src="https://cdn.celiasy.com/images/index/compressed/9.jpg" alt="Trust Finance"></a><br>
       <sub>Trust Finance</sub><br><br>
-      <a href="https://celiasy.com/work/ux-web3/payblocks-banking/"><img src="https://cdn.celiasy.com/images/index/compressed/10.jpg" alt="PayBlocks Banking"></a><br>
+      <a href="https://celiasy.com/work/product-design/payblocks-banking/"><img src="https://cdn.celiasy.com/images/index/compressed/10.jpg" alt="PayBlocks Banking"></a><br>
       <sub>PayBlocks Banking</sub><br><br>
-      <a href="https://celiasy.com/work/ux-web3/buffet/"><img src="https://cdn.celiasy.com/images/index/compressed/6.jpg" alt="Buffet"></a><br>
+      <a href="https://celiasy.com/work/product-design/buffet/"><img src="https://cdn.celiasy.com/images/index/compressed/6.jpg" alt="Buffet"></a><br>
       <sub>Buffet</sub>
     </td>
   </tr>
@@ -85,12 +85,12 @@ hugo server --bind 127.0.0.1 --baseURL http://localhost:1313/
 
 新增前请参照 [Celia 作品集设计规范](.agents/skills/celia-portfolio-project-design/SKILL.md)，其中包含详情页排版和导航列表封面的制作、登记与验收方式。
 
-1. **写内容**：在 `content/work/<分类>/<slug>.md` 新建文件，front matter 参考同类现有作品。分类只有 `multimedia-art-hci`、`spatial-design`、`ux-web3` 三种。
+1. **写内容**：在 `content/work/<分类>/<slug>.md` 新建文件，front matter 参考同类现有作品。分类只有 `multimedia-art-hci`、`spatial-design`、`product-design` 三种。
 
    ```yaml
    ---
    title: "Project | Celia Shuyue Li"
-   type: 'ux-web3'
+   type: 'product-design'
    layout: 'project'
    work_header_title: "Project"
    # has_carousel: true   # 仅当页面里有图片轮播时才加
@@ -104,8 +104,8 @@ hugo server --bind 127.0.0.1 --baseURL http://localhost:1313/
    ```yaml
      - title: "Project"
        img: "https://cdn.celiasy.com/images/index/compressed/<n>.jpg"
-       url: "/work/ux-web3/project/"
-       type: "ux-web3"
+       url: "/work/product-design/project/"
+       type: "product-design"
    ```
 
 几个容易踩的坑：

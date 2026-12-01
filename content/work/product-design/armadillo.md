@@ -1,7 +1,9 @@
 ---
 title: "Armadillo | Celia Shuyue Li"
-type: 'ux-web3'
+type: 'product-design'
 layout: 'armadillo'
+aliases:
+  - /work/ux-web3/armadillo/
 accent_color: 'rgb(202, 193, 210)'
 work_header_title: "Armadillo"
 work_header_desc_class: 'site-work-header-desc'
