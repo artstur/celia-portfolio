@@ -43,9 +43,9 @@
 | `content/work/<category>/_index.md` | `layouts/work/work-list-with-type.html` |
 | `content/work/_index.md` | `layouts/work/list.html` |
 
-`<category>` 仅可为 `multimedia-art-hci`、`spatial-design`、`ux-web3`。
+`<category>` 仅可为 `multimedia-art-hci`、`spatial-design`、`product-design`。
 
-- 详情页显式设置分类 `type` 和作品 `layout`：`type` 选择模板目录，`layout` 只写不带 `/` 的模板名。例如 `type: 'ux-web3'` 与 `layout: 'armadillo'` 对应 `layouts/ux-web3/armadillo.html`。
+- 详情页显式设置分类 `type` 和作品 `layout`：`type` 选择模板目录，`layout` 只写不带 `/` 的模板名。例如 `type: 'product-design'` 与 `layout: 'armadillo'` 对应 `layouts/product-design/armadillo.html`。
 - 分类 `_index.md` 使用 `type: 'work'`、`layout: 'work-list-with-type'`，并以 `data_type` 匹配 `data/works.yml` 的卡片 `type`。
 - 所有页面复用 `layouts/_default/baseof.html`；不为分类或作品复制共享骨架。
 - 作品正文主要位于详情模板，仅写 Markdown 正文不会自动生成完整作品页。

@@ -1,7 +1,9 @@
 ---
 title: "PayBlocks Banking | Celia Shuyue Li"
-type: 'ux-web3'
+type: 'product-design'
 layout: 'payblocks-banking'
+aliases:
+  - /work/ux-web3/payblocks-banking/
 accent_color: '#A17F7E'
 work_header_title: "PayBlocks Banking"
 work_header_desc_class: 'site-work-header-desc'
