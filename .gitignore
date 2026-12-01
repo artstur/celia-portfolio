@@ -4,3 +4,4 @@
 .hugo_build.lock
 .DS_Store
 /.claude/settings.local.json
+/.agents/skills/celia-portfolio-project-design/
