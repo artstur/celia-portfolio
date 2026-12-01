@@ -73,7 +73,11 @@ hugo --minify --destination "$build_dir" --cacheDir "$build_dir/.cache"
 
 ## 图片与媒体
 
-主要作品图片托管在 `https://cdn.celiasy.com/images/`，视频使用外部嵌入；**Hugo 构建不会验证这些远端资源**。上传前可用 [iLoveIMG](https://www.iloveimg.com/zh-cn/compress-image/compress-jpg) 压缩 JPG，并为图片保留真实宽高和恰当的 `alt`。
+新增作品封面与详情图片默认由 `cdn.celiasy.com` 分发。上传前选择适合展示尺寸的成品，确认宽高、画质和透明度。截图和放大图优先无损处理，原图下载保留原字节，响应式版本各自验收并计算 SHA-256。Product Design 的对象键采用 `projects/product-design/<slug>/<role>.<sha256>.<ext>`。
+
+以防覆盖方式上传到 OSS，再从公开 CDN URL 回读并核对 HTTP 200、MIME、字节数和 SHA-256。通过后才把 URL 写入模板和卡片数据，封面同时更新 README。验收时在生产构建中检查 `src`、`srcset`、`poster` 和链接，并在浏览器确认实际请求和清晰度。保留真实宽高和恰当的 `alt`。
+
+Along 和 Workbench 已迁移的旧 Pages 路径通过 [`data/work_image_cdn.yml`](../data/work_image_cdn.yml) 映射到 CDN。Hugo 仍发布这些路径供历史链接与发布回退使用。新增 CDN 图片可直接引用已回读校验的 URL。
 
 > `scripts/format_file.py` 会直接把指定目录内的文件名改为小写并用连字符替换空格。使用前请确认 CDN 上的资源 URL 和模板中的引用会同步更新。
 

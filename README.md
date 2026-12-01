@@ -53,9 +53,9 @@
       <sub>JunctionScape</sub>
     </td>
     <td valign="top">
-      <a href="https://celiasy.com/work/product-design/along/"><img src="assets/images/ux-web3/along/cover.webp" alt="Along"></a><br>
+      <a href="https://celiasy.com/work/product-design/along/"><img src="https://cdn.celiasy.com/projects/product-design/along/cover.d090c5eec6dbfee25c3e8db2a3e3ba9912372bb23857a4c12cf8abcd81914537.webp" alt="Along"></a><br>
       <sub>Along</sub><br><br>
-      <a href="https://celiasy.com/work/product-design/self-evolving-ai-workbench/"><img src="assets/images/ux-web3/self-evolving-ai-workbench/cover.jpg" alt="Self-Evolving AI Workbench"></a><br>
+      <a href="https://celiasy.com/work/product-design/self-evolving-ai-workbench/"><img src="https://cdn.celiasy.com/projects/product-design/self-evolving-ai-workbench/cover.ada0ae95c606e7833012e41fcfe889aab073ff8f8938ffdb635c2fe9d76fa5e5.webp" alt="Self-Evolving AI Workbench"></a><br>
       <sub>Self-Evolving AI Workbench</sub><br><br>
       <a href="https://celiasy.com/work/product-design/armadillo/"><img src="https://cdn.celiasy.com/images/index/compressed/8.jpg" alt="Armadillo"></a><br>
       <sub>Armadillo</sub><br><br>
@@ -103,10 +103,12 @@ hugo server --bind 127.0.0.1 --baseURL http://localhost:1313/
 
    ```yaml
      - title: "Project"
-       img: "https://cdn.celiasy.com/images/index/compressed/<n>.jpg"
+       img: "https://cdn.celiasy.com/projects/product-design/<slug>/cover.<sha256>.webp"
        url: "/work/product-design/project/"
        type: "product-design"
    ```
+
+新增封面和详情图片默认走 CDN，上传与回读见[图片与媒体](docs/maintenance.md#图片与媒体)。
 
 几个容易踩的坑：
 

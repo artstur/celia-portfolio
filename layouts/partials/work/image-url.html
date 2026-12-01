@@ -6,4 +6,4 @@
     {{- $url = (. | fingerprint).RelPermalink -}}
   {{- end -}}
 {{- end -}}
-{{- return $url -}}
+{{- return (partial "work/cdn-image-url.html" $url) -}}

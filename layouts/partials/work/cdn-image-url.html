@@ -1,0 +1,5 @@
+{{- $url := . -}}
+{{- with index site.Data.work_image_cdn $url -}}
+  {{- $url = printf "https://cdn.celiasy.com/%s" . -}}
+{{- end -}}
+{{- return $url -}}
