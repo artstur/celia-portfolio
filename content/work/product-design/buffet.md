@@ -1,7 +1,9 @@
 ---
 title: "Buffet | Celia Shuyue Li"
-type: 'ux-web3'
+type: 'product-design'
 layout: 'buffet'
+aliases:
+  - /work/ux-web3/buffet/
 accent_color: '#7B8C72'
 work_header_title: "Buffet"
 has_carousel: true

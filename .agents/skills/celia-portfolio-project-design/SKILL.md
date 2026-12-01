@@ -10,7 +10,7 @@ description: 为 celiasy.com（artstur/celia-portfolio）新增作品、编排�
 ## 用同一套模板编排
 
 - 由 `layouts/_default/baseof.html` 提供整站框架，用 `layouts/partials/work/page-header.html` 展示作品名称、简介和有依据的角色信息。
-- Product Design 可参照 `layouts/ux-web3/self-evolving-ai-workbench.html`。复用 `work/detail-front.html` 的图像、信息框和按钮，首屏后以 `.site-work-detail-page` 呈现问题背景。正文用 `.site-work-detail-page-template`、`.container`、`.site-work-detail-page-template-header`，让 `h3`、`h4`、`p`、图注和上下段落保留共用层级。多媒体或空间设计从各自分类挑选参考，按作品需要使用影像、轮播或大幅图纸。
+- Product Design 可参照 `layouts/product-design/self-evolving-ai-workbench.html`。复用 `work/detail-front.html` 的图像、信息框和按钮，首屏后以 `.site-work-detail-page` 呈现问题背景。正文用 `.site-work-detail-page-template`、`.container`、`.site-work-detail-page-template-header`，让 `h3`、`h4`、`p`、图注和上下段落保留共用层级。多媒体或空间设计从各自分类挑选参考，按作品需要使用影像、轮播或大幅图纸。
 - 在 `layouts/partials/work/` 选择与材料相符的图文、双图、双栏文字等组件。章节数和标题跟随作品故事。注明实际产品界面、原型或演示数据，使图注与画面相符。
 
 ## 把项目特色放在素材与主题色上

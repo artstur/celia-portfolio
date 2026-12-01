@@ -1,7 +1,9 @@
 ---
 title: "Trust Finance | Celia Shuyue Li"
-type: 'ux-web3'
+type: 'product-design'
 layout: 'trust-finance'
+aliases:
+  - /work/ux-web3/trust-finance/
 accent_color: '#9DA9B9'
 work_header_title: "Trust Finance"
 work_header_desc_class: 'site-work-header-project-desc'
