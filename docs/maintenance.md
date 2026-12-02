@@ -55,7 +55,7 @@ hugo --minify --destination "$build_dir" --cacheDir "$build_dir/.cache"
 | 键盘 | skip link、可见焦点、`aria-expanded` 同步、Escape 关闭菜单和弹窗 |
 | 图片轮播 | 每 4 秒自动切换；悬停或聚焦时暂停；`prefers-reduced-motion` 下关闭自动播放 |
 | 弹窗 | 焦点进入并被限制在弹窗内，关闭后焦点返回、背景滚动恢复、iframe 停播 |
-| 全尺寸图 | 点击图片在页内查看器中打开原图，关闭后焦点回到图片、阅读位置不变；图注不再重复「Open full-size image」入口 |
+| 全尺寸图 | 点击图片在页内查看器中打开原图；关闭后焦点回到图片、阅读位置不变。触屏关闭不显示焦点框，键盘关闭保留焦点指示器；图注不再重复放大入口 |
 | 手机视频 | 宽度 `<= 575px` 时点击封面内联播放；All Videos 仍打开弹窗 |
 
 导航交互由 `assets/js/script.js` 实现，不要因 HTML 里保留了 `data-toggle` 属性就重新引入 jQuery 或 Bootstrap JS。

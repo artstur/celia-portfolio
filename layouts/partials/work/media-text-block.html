@@ -2,11 +2,18 @@
 {{- if .reverse -}}
   {{- $classes = printf "%s %s" $classes "site-work-detail-page-template-chart-with-content--reversed" -}}
 {{- end -}}
+{{- $viewer := .viewer -}}
 
 <div class="{{ $classes }}" data-aos="fade-in" data-aos-duration="1500">
   {{- if .reverse }}
     <div class="site-work-detail-page-template-chart-with-content-img">
-      <img loading="lazy" src="{{ .imageSrc }}" alt="{{ .imageAlt }}">
+      {{- if $viewer }}
+        <a class="site-work-image-frame" href="{{ .imageSrc }}" aria-haspopup="dialog" aria-controls="{{ $viewer }}" aria-label="Open full-size image: {{ .imageAlt }}">
+          <img loading="lazy" src="{{ .imageSrc }}" alt="{{ .imageAlt }}">
+        </a>
+      {{- else }}
+        <img loading="lazy" src="{{ .imageSrc }}" alt="{{ .imageAlt }}">
+      {{- end }}
     </div>
   {{- end }}
 
@@ -34,7 +41,13 @@
 
   {{- if not .reverse }}
     <div class="site-work-detail-page-template-chart-with-content-img">
-      <img loading="lazy" src="{{ .imageSrc }}" alt="{{ .imageAlt }}">
+      {{- if $viewer }}
+        <a class="site-work-image-frame" href="{{ .imageSrc }}" aria-haspopup="dialog" aria-controls="{{ $viewer }}" aria-label="Open full-size image: {{ .imageAlt }}">
+          <img loading="lazy" src="{{ .imageSrc }}" alt="{{ .imageAlt }}">
+        </a>
+      {{- else }}
+        <img loading="lazy" src="{{ .imageSrc }}" alt="{{ .imageAlt }}">
+      {{- end }}
     </div>
   {{- end }}
 </div>

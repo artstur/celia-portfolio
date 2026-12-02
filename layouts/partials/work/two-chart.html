@@ -10,17 +10,25 @@
         - alt (string, 可选)
         - captionHtml (string, 可选，支持 HTML)
     - class (string, 可选) 容器附加 class
+    - viewer (string, 可选) 传入查看器 id 时，图片变为页内原图查看器的触发入口
 */}}
 
 {{- $classes := "site-work-detail-page-template-two-chart" -}}
 {{- with .class -}}
   {{- $classes = printf "%s %s" $classes . -}}
 {{- end -}}
+{{- $viewer := .viewer -}}
 
 <div class="{{ $classes }}" data-aos="fade-in" data-aos-duration="1500">
   {{- range .images }}
     <div class="site-work-detail-page-template-two-chart-img">
-      <img loading="lazy" src="{{ .src }}" alt="{{ default "" .alt }}">
+      {{- if $viewer }}
+        <a class="site-work-image-frame" href="{{ .src }}" aria-haspopup="dialog" aria-controls="{{ $viewer }}" aria-label="Open full-size image: {{ .alt }}">
+          <img loading="lazy" src="{{ .src }}" alt="{{ default "" .alt }}">
+        </a>
+      {{- else }}
+        <img loading="lazy" src="{{ .src }}" alt="{{ default "" .alt }}">
+      {{- end }}
       {{- with .captionHtml }}
         <p>{{ . | safeHTML }}</p>
       {{- end }}
