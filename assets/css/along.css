@@ -95,17 +95,15 @@
 }
 #goal-data-sources,
 #changing-the-plan { scroll-margin-top: 48px; }
-.along-screens a,
-.along-architecture a { color: inherit; text-decoration: underline; }
+.along-screens a { color: inherit; text-decoration: underline; }
 #architecture { scroll-margin-top: 48px; }
 .along-architecture { width: calc(100% - 20px); max-width: var(--along-content-width); margin: 1.5rem auto 2rem; padding: 0; }
-.along-architecture-frame { display: block; }
+.along-architecture-frame { display: block; cursor: zoom-in; }
 .along-architecture-frame img { width: 100%; height: auto; object-fit: contain; }
 .along-architecture-frame:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 .along-architecture figcaption { padding: 10px 0 0; }
 .along-architecture figcaption p { margin: 0; font-size: 14px; line-height: 1.5; }
-.along-architecture figcaption a { white-space: nowrap; }
-/* Real-use captures retain their source proportions and a full-resolution link. */
+/* Real-use captures retain their source proportions; the image itself opens the full-resolution file. */
 .along-moment,
 .along-sleep { align-items: center; justify-content: center; }
 .along-capture { flex: 1; min-width: 0; margin: 0; }
@@ -125,11 +123,51 @@
 .along-sleep > .along-capture { flex: 0 1 19rem; max-width: 19rem; margin-inline: auto; }
 .along-capture figcaption { margin-top: 1rem; }
 .along-capture figcaption p { font: 1rem/1.5 'Myriad Pro', Arial, sans-serif; color: #59525f; margin: 0; }
-.along-capture a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .along-capture a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 .along-notification { max-width: 24rem; margin-top: 2rem; }
 .along-ticket-capture { width: calc(100% - 20px); max-width: 52rem; margin: 1.5rem auto 2.5rem; }
 .along-ticket-capture img { width: 100%; max-height: none; }
+/* Full-size captures open in an in-page viewer; closing it returns to the reading position. */
+html:has(#along-image-viewer[open]) { overflow: hidden; }
+#along-image-viewer[open] {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+           max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  background: transparent;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5rem;
+}
+#along-image-viewer::backdrop { background: rgba(20, 20, 20, 0.94); }
+#along-image-viewer form { justify-self: end; margin: 0; }
+#along-image-viewer button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: #fff;
+  color: #191919;
+  font: 1rem 'Myriad Pro', Arial, sans-serif;
+  cursor: pointer;
+}
+#along-image-viewer button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#along-image-viewer img {
+  place-self: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
 #execution-tickets { scroll-margin-top: 48px; }
 #everyday-moments,
 #adaptive-bedtime { scroll-margin-top: 48px; }
