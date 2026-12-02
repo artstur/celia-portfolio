@@ -15,7 +15,7 @@
 {{/* Resolve the published Pages paths first so the rollback files stay in the build. */}}
 {{ $full = partial "work/cdn-image-url.html" $full }}
 <figure class="along-capture {{ with .class }}{{ . }}{{ end }}">
-  <a href="{{ $full }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size capture: {{ .alt }}">
+  <a class="site-work-image-frame" href="{{ $full }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size capture: {{ .alt }}">
     {{ if or .highlights .fullResolution }}
       <img src="{{ $full }}" alt="{{ .alt }}" width="{{ $display.Width }}" height="{{ $display.Height }}" loading="lazy" decoding="async">
     {{ else }}

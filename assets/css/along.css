@@ -98,16 +98,14 @@
 .along-screens a { color: inherit; text-decoration: underline; }
 #architecture { scroll-margin-top: 48px; }
 .along-architecture { width: calc(100% - 20px); max-width: var(--along-content-width); margin: 1.5rem auto 2rem; padding: 0; }
-.along-architecture-frame { display: block; cursor: zoom-in; }
+.along-architecture-frame { display: block; }
 .along-architecture-frame img { width: 100%; height: auto; object-fit: contain; }
-.along-architecture-frame:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 .along-architecture figcaption { padding: 10px 0 0; }
 .along-architecture figcaption p { margin: 0; font-size: 14px; line-height: 1.5; }
 /* Real-use captures retain their source proportions; the image itself opens the full-resolution file. */
 .along-moment,
 .along-sleep { align-items: center; justify-content: center; }
 .along-capture { flex: 1; min-width: 0; margin: 0; }
-.along-capture > a { display: block; cursor: zoom-in; }
 .along-capture img {
   display: block;
   width: auto;
@@ -123,10 +121,16 @@
 .along-sleep > .along-capture { flex: 0 1 19rem; max-width: 19rem; margin-inline: auto; }
 .along-capture figcaption { margin-top: 1rem; }
 .along-capture figcaption p { font: 1rem/1.5 'Myriad Pro', Arial, sans-serif; color: #59525f; margin: 0; }
-.along-capture a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 .along-notification { max-width: 24rem; margin-top: 2rem; }
 .along-ticket-capture { width: calc(100% - 20px); max-width: 52rem; margin: 1.5rem auto 2.5rem; }
 .along-ticket-capture img { width: 100%; max-height: none; }
+/* Images that open the in-page full-size viewer. */
+.site-work-image-frame { display: block; cursor: zoom-in; }
+.site-work-image-frame:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
+/* A pointer-driven close must not leave a focus frame around the image. */
+.site-work-image-frame.along-pointer-focus:focus { outline: none; }
+/* A keyboard-driven close keeps the focus indicator in every engine. */
+.site-work-image-frame.along-keyboard-focus:focus { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 /* Full-size captures open in an in-page viewer; closing it returns to the reading position. */
 html:has(#along-image-viewer[open]) { overflow: hidden; }
 #along-image-viewer[open] {

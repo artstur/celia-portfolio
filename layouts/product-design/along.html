@@ -98,9 +98,10 @@
       {{ $hikeResearch := partial "work/image-url.html" "/images/ux-web3/along/hike-revised-research.webp" }}
       {{ partial "work/two-chart.html" (dict
         "class" "along-screens along-progress-screens"
+        "viewer" "along-image-viewer"
         "images" (slice
-          (dict "src" $hikeChat "alt" "Actual iPhone conversation: I ask for a gentler hike because Wutong Mountain feels too demanding." "captionHtml" (printf "Add a constraint without starting over · <a href='%s'>Open full-size screenshot</a>" $hikeChat))
-          (dict "src" $hikeResearch "alt" "Revised hiking research excludes Wutong Mountain and returns three gentler candidates, with access, booking and weather checks still outstanding." "captionHtml" (printf "The next task carries the constraint forward · <a href='%s'>Open full-size screenshot</a>" $hikeResearch))
+          (dict "src" $hikeChat "alt" "Actual iPhone conversation: I ask for a gentler hike because Wutong Mountain feels too demanding." "captionHtml" "Add a constraint without starting over")
+          (dict "src" $hikeResearch "alt" "Revised hiking research excludes Wutong Mountain and returns three gentler candidates, with access, booking and weather checks still outstanding." "captionHtml" "The next task carries the constraint forward")
         )
       ) }}
       <div class="site-work-detail-page-template-header">
@@ -119,13 +120,14 @@
       <div class="along-screens along-progress-screens">
         {{ partial "work/media-text-block.html" (dict
           "reverse" true
+          "viewer" "along-image-viewer"
           "imageSrc" $okxCapture
           "imageAlt" "Two actual November 30 Along iPhone captures stitched into one continuous view: the OKX position-monitoring and weekly-review goal, three tasks, and the Agent-recommended read-only source reporting an iPhone connection and a summary received by the cloud. Authorization is still pending and analysis tasks show running."
           "title" "Make the missing context visible"
           "paragraphs" (slice
             "The recommendation connects the source to the goal. The same page brings together the ongoing goal, its tasks and the context they need."
             "The source card reports that the iPhone is connected and the cloud has received a summary. The authorization task still shows pending, while reading trading history and monitoring positions show running. The capture preserves these distinct states; a completed analysis is not shown."
-            (printf "Actual iPhone captures · November 30 · Stitched with the overlap removed · <a href='%s'>Open full-size screenshot</a>" $okxCapture)
+            "Actual iPhone captures · November 30 · Stitched with the overlap removed"
           )
         ) }}
       </div>
@@ -171,7 +173,7 @@
       </div>
       {{ $eventsSvg := partial "work/image-url.html" "/images/ux-web3/along/event-source-tree.svg" }}
       <figure class="site-work-detail-page-template-chart along-architecture">
-        <a class="along-architecture-frame" href="{{ $eventsSvg }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size Along event source tree">
+        <a class="along-architecture-frame site-work-image-frame" href="{{ $eventsSvg }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size Along event source tree">
           <img src="{{ $eventsSvg }}" alt="Event source tree with user input, data updates, task feedback, data-source state changes and scheduled occurrences. Health summaries are one data-update example." width="2000" height="1130" loading="lazy" decoding="async">
         </a>
         <figcaption class="site-work-detail-page-template-caption"><p>Event sources · Code-informed conceptual grouping, November 30 · Each source retains its own protocol</p></figcaption>
@@ -183,7 +185,7 @@
       </div>
       {{ $architectureSvg := partial "work/image-url.html" "/images/ux-web3/along/event-overall-architecture.svg" }}
       <figure class="site-work-detail-page-template-chart along-architecture">
-        <a class="along-architecture-frame" href="{{ $architectureSvg }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size proposed Along event-driven architecture">
+        <a class="along-architecture-frame site-work-image-frame" href="{{ $architectureSvg }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size proposed Along event-driven architecture">
           <img src="{{ $architectureSvg }}" alt="Proposed Along architecture with a shared event entry, DSH Super Agent Router, work queue and Worker, MemoryService with Hy-Memory, checked updates and results returning to iPhone." width="2400" height="1610" loading="lazy" decoding="async">
         </a>
         <figcaption class="site-work-detail-page-template-caption"><p>Proposed architecture · November 30 · Unifying the existing event, source and scheduling adapters is planned work</p></figcaption>
@@ -195,7 +197,7 @@
       </div>
       {{ $taskStatesSvg := partial "work/image-url.html" "/images/ux-web3/along/dynamic-task-lifecycle.svg" }}
       <figure class="site-work-detail-page-template-chart along-architecture">
-        <a class="along-architecture-frame" href="{{ $taskStatesSvg }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size Along dynamic task state diagram">
+        <a class="along-architecture-frame site-work-image-frame" href="{{ $taskStatesSvg }}" aria-haspopup="dialog" aria-controls="along-image-viewer" aria-label="Open full-size Along dynamic task state diagram">
           <img src="{{ $taskStatesSvg }}" alt="Three state layers for an Along dynamic task. Task status records open, done or cancelled, trigger state controls activation, and occurrence state records a single attempt." width="2000" height="1130" loading="lazy" decoding="async">
         </a>
         <figcaption class="site-work-detail-page-template-caption"><p>Dynamic task lifecycle · Source snapshot, November 30 · The recurring reminder is an illustrative example</p></figcaption>
